@@ -42,7 +42,7 @@ def train():
     model = TachyonV0(n_embd=4096, n_layer=64, block_size=BLOCK_SIZE).to(DEVICE)
     if os.path.exists(MODEL_PATH):
         print(f"Loading checkpoint: {MODEL_PATH}")
-        model.load_state_dict(torch.load(MODEL_PATH, map_location=DEVICE))
+        model.load_state_dict(torch.load(MODEL_PATH, map_location=DEVICE, weights_only=True))
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
 
